@@ -1,0 +1,10 @@
+*.stl
+debug/
+__pycache__/
+.pytest_cache/
+.DS_Store
+test_pipeline.py
+viewer.py
+make_cast.py
+requirements.txt
+.claude/

@@ -1,0 +1,31 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "arm-cast-processor",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-04-03",
+	"containers": [
+		{
+			"class_name": "MeshProcessor",
+			"image": "./Dockerfile",
+			"instance_type": "basic",
+			"max_instances": 3
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "MESH_PROCESSOR",
+				"class_name": "MeshProcessor"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["MeshProcessor"]
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+}
